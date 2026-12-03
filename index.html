@@ -2,33 +2,449 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>I'll Be Back Soon!</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-yellow-50 flex items-center justify-center h-screen font-sans">
-  <div class="text-center px-6">
-    <div class="text-6xl mb-4 animate-bounce">🚧</div>
-    <h1 class="text-4xl font-bold text-yellow-800">Under Maintenance...</h1>
-    <p class="mt-4 text-lg text-yellow-700">I'm building something awesome! 🚀</p>
-    <div class="mt-6 inline-flex items-center text-yellow-600">
-      <svg class="animate-spin h-6 w-6 mr-2 text-yellow-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-      </svg>
-      <span class="text-md">Please grab a coffee and check back soon!</span>
-    </div>
-    <div class="mt-10 text-5xl animate-wiggle">👷‍♂️</div>
-  </div>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicolas Lambrecht | Cloud Engineer</title>
+  <meta name="description" content="Nicolas Lambrecht, cloud engineer. Infrastructure, automation and platforms that hold up in production." />
+  <meta property="og:title" content="Nicolas Lambrecht | Cloud Engineer" />
+  <meta property="og:description" content="Cloud engineer building infrastructure, automation and platforms." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nicolaslambrecht.github.io/" />
+  <meta name="theme-color" content="#fffaeb" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Crect width='4' height='1' fill='%23ffd800'/%3E%3Crect y='1' width='4' height='1' fill='%23ffaf00'/%3E%3Crect y='2' width='4' height='1' fill='%23ff8205'/%3E%3Crect y='3' width='4' height='1' fill='%23e10500'/%3E%3C/svg%3E" />
   <style>
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(-5deg); }
-      50% { transform: rotate(5deg); }
+    :root {
+      --bg: #fffaeb;
+      --bg-alt: #fff0c3;
+      --ink: #1e1e1e;
+      --ink-soft: #5a5348;
+      --line: #e9dfc4;
+      --y: #ffd800;
+      --y2: #ffaf00;
+      --o: #ff8205;
+      --o2: #fa500f;
+      --r: #e10500;
+      --card: #ffffff;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: "Helvetica Neue", Arial, system-ui, sans-serif;
     }
-    .animate-wiggle {
-      animation: wiggle 1s infinite;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --bg-alt: #1e1a15;
+        --ink: #f5efe1;
+        --ink-soft: #b4ab98;
+        --line: #2f2a22;
+        --card: #1b1814;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 16px; top: 16px; background: var(--ink); color: var(--bg); padding: 8px 12px; z-index: 100; }
+
+    /* ---------- Nav ---------- */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-mark { display: grid; grid-template-columns: repeat(3, 7px); grid-auto-rows: 7px; gap: 0; }
+    .brand-mark span:nth-child(1) { background: var(--y); }
+    .brand-mark span:nth-child(2) { background: transparent; }
+    .brand-mark span:nth-child(3) { background: var(--y); }
+    .brand-mark span:nth-child(4) { background: var(--o); }
+    .brand-mark span:nth-child(5) { background: var(--o); }
+    .brand-mark span:nth-child(6) { background: var(--o); }
+    .brand-mark span:nth-child(7) { background: var(--r); }
+    .brand-mark span:nth-child(8) { background: transparent; }
+    .brand-mark span:nth-child(9) { background: var(--r); }
+    .nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+    .nav ul a { text-decoration: none; font-size: 15px; color: var(--ink-soft); }
+    .nav ul a:hover { color: var(--ink); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px;
+      font-family: var(--mono); font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      transition: transform .15s ease, background .15s ease, color .15s ease;
+    }
+    .btn-solid { background: var(--ink); color: var(--bg); }
+    .btn-solid:hover { background: var(--o2); border-color: var(--o2); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--ink); }
+    .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+    .btn:active { transform: translateY(1px); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 96px 0 0; position: relative; overflow: hidden; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--ink-soft); display: inline-flex; align-items: center; gap: 10px;
+    }
+    .eyebrow::before { content: ""; width: 10px; height: 10px; background: var(--o); }
+    .hero h1 {
+      font-size: clamp(48px, 9vw, 128px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      font-weight: 500;
+      margin: 20px 0 28px;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(90deg, var(--y2), var(--o), var(--r));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead { font-size: clamp(18px, 2vw, 22px); max-width: 620px; color: var(--ink-soft); margin: 0 0 36px; }
+    .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Pixel field: decorative blocks that fade from yellow to red */
+    .pixels {
+      margin-top: 80px;
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 0;
+    }
+    .pixels i { aspect-ratio: 1; display: block; opacity: 0; animation: pop .5s ease forwards; }
+
+    @keyframes pop { to { opacity: 1; } }
+
+    /* Gradient stripe band */
+    .stripes { display: grid; }
+    .stripes span { height: 14px; }
+    .stripes span:nth-child(1) { background: var(--y); }
+    .stripes span:nth-child(2) { background: var(--y2); }
+    .stripes span:nth-child(3) { background: var(--o); }
+    .stripes span:nth-child(4) { background: var(--o2); }
+    .stripes span:nth-child(5) { background: var(--r); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 112px 0; }
+    section.alt { background: var(--bg-alt); }
+    .section-head { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; margin-bottom: 56px; align-items: end; }
+    .section-head h2 { font-size: clamp(34px, 4.5vw, 56px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500; margin: 12px 0 0; }
+    .section-head p { color: var(--ink-soft); margin: 0; max-width: 560px; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+    .portrait { position: relative; }
+    .mosaic { width: 100%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(8, 1fr); background: var(--bg-alt); }
+    .mosaic i { display: block; opacity: 0; animation: pop .5s ease forwards; }
+    .portrait::after {
+      content: ""; position: absolute; right: -16px; bottom: -16px; width: 64px; height: 64px;
+      background:
+        linear-gradient(var(--r), var(--r)) 0 0 / 50% 50% no-repeat,
+        linear-gradient(var(--o), var(--o)) 100% 100% / 50% 50% no-repeat;
+    }
+    .about h2 { font-size: clamp(34px, 4.5vw, 56px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500; margin: 12px 0 24px; }
+    .about p { color: var(--ink-soft); margin: 0 0 16px; max-width: 620px; }
+
+    /* Capability cards */
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--line); }
+    .card {
+      background: var(--card);
+      padding: 32px 28px 36px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      min-height: 280px;
+      display: flex; flex-direction: column;
+      transition: background .2s ease;
+    }
+    .card:hover { background: var(--bg); }
+    .card .icon { width: 40px; height: 40px; margin-bottom: 40px; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .card .icon b { display: block; }
+    .card .num { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; }
+    .card h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 12px; }
+    .card p { color: var(--ink-soft); font-size: 15px; margin: 0; }
+
+    /* Stack */
+    .stack { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      font-family: var(--mono); font-size: 14px;
+      padding: 10px 16px; border: 1px solid var(--line); background: var(--card);
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .chip::before { content: ""; width: 8px; height: 8px; background: var(--c, var(--o)); }
+
+    /* Contact */
+    .contact { text-align: left; }
+    .contact h2 { font-size: clamp(44px, 7vw, 96px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 500; margin: 16px 0 32px; max-width: 900px; }
+    .contact p { color: var(--ink-soft); max-width: 560px; margin: 0 0 36px; }
+
+    /* Footer */
+    footer { position: relative; overflow: hidden; }
+    .footer-glow {
+      height: 220px;
+      background:
+        radial-gradient(120% 140% at 50% 120%, var(--r) 0%, var(--o2) 25%, var(--o) 45%, var(--y2) 65%, transparent 85%);
+    }
+    .footer-bar {
+      background: #1e1e1e; color: #f5efe1;
+      padding: 24px 0; font-family: var(--mono); font-size: 13px;
+    }
+    .footer-bar .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-bar a { text-decoration: none; opacity: .8; }
+    .footer-bar a:hover { opacity: 1; }
+    .footer-bar nav { display: flex; gap: 20px; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .pixels i { animation: none; opacity: 1; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .section-head { grid-template-columns: 1fr; gap: 16px; }
+      .about { grid-template-columns: 1fr; gap: 48px; }
+      .portrait { max-width: 420px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .nav ul { display: none; }
+      .hero { padding-top: 64px; }
+      .pixels { grid-template-columns: repeat(12, 1fr); margin-top: 56px; }
+      section { padding: 80px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+      .portrait::after { right: -8px; bottom: -8px; width: 40px; height: 40px; }
     }
   </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Nicolas Lambrecht, home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        Nicolas Lambrecht
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">What I do</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-solid" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <div class="hero" id="top">
+      <div class="wrap">
+        <span class="eyebrow">Portfolio · Belgium</span>
+        <h1>Nicolas Lambrecht.<br /><span class="accent">Cloud engineer.</span></h1>
+        <p class="lead">I design, automate and run cloud infrastructure. Platforms that are boring in the best way: reproducible, observable, and cheap to keep alive.</p>
+        <div class="ctas">
+          <a class="btn btn-solid" href="#work">See what I do</a>        </div>
+      </div>
+      <div class="wrap">
+        <div class="pixels" id="pixels" aria-hidden="true"></div>
+      </div>
+      <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap about">
+        <div class="portrait reveal" aria-hidden="true">
+          <div class="mosaic" id="mosaic"></div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">About</span>
+          <h2>Infrastructure you don't have to think about.</h2>
+          <p>I'm a cloud engineer and consultant. Most of my days are spent turning click-ops into code, wiring up CI/CD, and helping teams move workloads to the cloud without losing sleep over it.</p>
+          <p>I care about clean Terraform, sensible defaults, and documentation that someone actually reads. If a platform needs a hero to keep it running, it's not done yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT I DO -->
+    <section id="work" class="alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">What I do</span>
+            <h2>From landing zone to production.</h2>
+          </div>
+          <p>The work usually falls into four buckets. Most projects touch all of them.</p>
+        </div>
+
+        <div class="cards reveal">
+          <article class="card">
+            <div class="icon" aria-hidden="true" data-pattern="1001011001101001"></div>
+            <div class="num">01</div>
+            <h3>Cloud architecture</h3>
+            <p>Landing zones, networking, identity and governance that scale past the first project.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true" data-pattern="1111100110011111"></div>
+            <div class="num">02</div>
+            <h3>Infrastructure as code</h3>
+            <p>Terraform and Bicep modules that are versioned, tested and reusable across teams.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true" data-pattern="1000110011101111"></div>
+            <div class="num">03</div>
+            <h3>CI/CD &amp; DevOps</h3>
+            <p>Pipelines that build, test and ship on every merge. Fewer manual steps, fewer surprises.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true" data-pattern="0110111111110110"></div>
+            <div class="num">04</div>
+            <h3>Operations &amp; cost</h3>
+            <p>Monitoring, alerting and FinOps hygiene so the bill and the uptime both stay predictable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Stack</span>
+            <h2>Tools I reach for.</h2>
+          </div>
+          <p>Picked for the job, not the hype. This is what shows up in most of my repos.</p>
+        </div>
+        <div class="stack reveal">
+          <span class="chip" style="--c: var(--y)">Azure</span>
+          <span class="chip" style="--c: var(--y2)">AWS</span>
+          <span class="chip" style="--c: var(--o)">Terraform</span>
+          <span class="chip" style="--c: var(--o)">Bicep</span>
+          <span class="chip" style="--c: var(--o2)">Kubernetes</span>
+          <span class="chip" style="--c: var(--o2)">Docker</span>
+          <span class="chip" style="--c: var(--r)">GitHub Actions</span>
+          <span class="chip" style="--c: var(--r)">Azure DevOps</span>
+          <span class="chip" style="--c: var(--y2)">PowerShell</span>
+          <span class="chip" style="--c: var(--o)">Python</span>
+          <span class="chip" style="--c: var(--o2)">Linux</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="alt">
+      <div class="wrap contact reveal">
+        <span class="eyebrow">Contact</span>
+        <h2>Got a cloud problem? Let's talk.</h2>
+        <p>Open to interesting projects, collaborations, or just a good conversation about infrastructure.</p>
+        <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-solid" href="https://www.linkedin.com/in/nicolaslambrecht/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/nicolaslambrecht" target="_blank" rel="noopener">GitHub</a>        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="footer-bar">
+      <div class="wrap">
+        <span>© <span id="year">2026</span> Nicolas Lambrecht</span>
+        <nav aria-label="Footer">
+          <a href="https://www.linkedin.com/in/nicolaslambrecht/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/nicolaslambrecht" target="_blank" rel="noopener">GitHub</a>
+          <a href="#top">Back to top ↑</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var palette = ['#ffd800', '#ffaf00', '#ff8205', '#fa500f', '#e10500'];
+
+      // Pixel field: density increases toward the bottom, color shifts yellow -> red
+      var field = document.getElementById('pixels');
+      if (field) {
+        var cols = window.matchMedia('(max-width: 640px)').matches ? 12 : 24;
+        var rows = 5;
+        var frag = document.createDocumentFragment();
+        for (var r = 0; r < rows; r++) {
+          for (var c = 0; c < cols; c++) {
+            var cell = document.createElement('i');
+            var density = (r + 1) / (rows + 0.5);
+            if (Math.random() < density * 0.85) {
+              var idx = Math.min(palette.length - 1, Math.floor((r / rows) * palette.length + Math.random() * 1.2));
+              cell.style.background = palette[idx];
+              cell.style.animationDelay = (r * 80 + Math.random() * 400) + 'ms';
+            }
+            frag.appendChild(cell);
+          }
+        }
+        field.appendChild(frag);
+      }
+
+      // About mosaic: diagonal gradient from yellow (top-left) to red (bottom-right)
+      var mosaic = document.getElementById('mosaic');
+      if (mosaic) {
+        var mf = document.createDocumentFragment();
+        for (var y = 0; y < 8; y++) {
+          for (var x = 0; x < 8; x++) {
+            var m = document.createElement('i');
+            var t = (x + y) / 14;
+            if (Math.random() < 0.35 + t * 0.6) {
+              m.style.background = palette[Math.min(4, Math.floor(t * 5 + Math.random() * 0.8))];
+              m.style.animationDelay = ((x + y) * 50) + 'ms';
+            }
+            mf.appendChild(m);
+          }
+        }
+        mosaic.appendChild(mf);
+      }
+
+      // Card icons from 4x4 bit patterns
+      document.querySelectorAll('.card .icon').forEach(function (el, n) {
+        var bits = el.getAttribute('data-pattern') || '';
+        for (var i = 0; i < 16; i++) {
+          var b = document.createElement('b');
+          if (bits[i] === '1') b.style.background = palette[Math.min(4, Math.floor(i / 4) + (n % 2))];
+          el.appendChild(b);
+        }
+      });
+
+      // Reveal on scroll
+      var els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        els.forEach(function (el) { io.observe(el); });
+      } else {
+        els.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
 </body>
 </html>
